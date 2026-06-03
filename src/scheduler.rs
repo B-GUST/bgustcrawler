@@ -12,6 +12,9 @@ pub struct CrawlerJob {
     pub url: String,
     pub deep_scan: bool,
     pub active: bool,
+    pub client_id: String,
+    pub project_id: String,
+    pub domain: String,
 }
 
 pub struct SchedulerManager {
@@ -43,6 +46,9 @@ impl SchedulerManager {
                 url: "https://www.bcv.org.ve/".to_string(),
                 deep_scan: false,
                 active: true,
+                client_id: "client_default".to_string(),
+                project_id: "project_default".to_string(),
+                domain: "finance".to_string(),
             };
             
             // Insert job into SurrealDB using a serialized JSON value
@@ -75,6 +81,9 @@ impl SchedulerManager {
             let url = job.url.clone();
             let deep_scan = job.deep_scan;
             let cron_expr = job.cron.clone();
+            let client_id = job.client_id.clone();
+            let project_id = job.project_id.clone();
+            let domain = job.domain.clone();
 
             println!("⏰ [SCHEDULER] Scheduling job: {} with cron: {}", name, cron_expr);
 
@@ -82,9 +91,12 @@ impl SchedulerManager {
             let job_runner = Job::new_async(cron_expr.as_str(), move |_uuid, _l| {
                 let url = url.clone();
                 let name = name.clone();
+                let client_id = client_id.clone();
+                let project_id = project_id.clone();
+                let domain = domain.clone();
                 Box::pin(async move {
                     println!("⏰ [SCHEDULER] Running scheduled job '{}' for url '{}'...", name, url);
-                    match run_crawler(&url, deep_scan).await {
+                    match run_crawler(&url, deep_scan, Some(&client_id), Some(&project_id), Some(&domain)).await {
                         Ok(ptr) => println!("⏰ [SCHEDULER] Job '{}' completed successfully. Saved to: {}", name, ptr),
                         Err(e) => eprintln!("⚠️ [SCHEDULER] Job '{}' failed: {:?}", name, e),
                     }

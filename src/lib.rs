@@ -21,7 +21,13 @@ fn bloom_filter() -> &'static ThreadSafeBloomFilter {
     BLOOM.get_or_init(|| ThreadSafeBloomFilter::new(100_000, 5))
 }
 
-pub async fn run_crawler(url: &str, deep_scan: bool) -> Result<String> {
+pub async fn run_crawler(
+    url: &str,
+    deep_scan: bool,
+    client_id: Option<&str>,
+    project_id: Option<&str>,
+    domain: Option<&str>,
+) -> Result<String> {
     // 1. Bloom Filter Deduplication
     let bf = bloom_filter();
     if bf.contains(&url.to_string()) {
@@ -60,6 +66,9 @@ pub async fn run_crawler(url: &str, deep_scan: bool) -> Result<String> {
             Ok(producer) => {
                 let payload = json!({
                     "id": id,
+                    "client_id": client_id.unwrap_or("client_default"),
+                    "project_id": project_id.unwrap_or("project_default"),
+                    "domain": domain.unwrap_or("general"),
                     "url": url,
                     "pointer": pointer,
                     "sha256": sha256_hash,
@@ -88,7 +97,11 @@ pub async fn start_background_consumer(brokers: &str) -> Result<()> {
         println!("Received background task: {}", payload);
         if let Ok(req) = serde_json::from_str::<serde_json::Value>(&payload) {
             if let Some(url) = req["url"].as_str() {
-                let _ = run_crawler(url, false).await;
+                let client_id = req["client_id"].as_str();
+                let project_id = req["project_id"].as_str();
+                let domain = req["domain"].as_str();
+                let deep_scan = req["deep_scan"].as_bool().unwrap_or(false);
+                let _ = run_crawler(url, deep_scan, client_id, project_id, domain).await;
             }
         }
     }).await
