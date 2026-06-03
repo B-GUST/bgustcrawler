@@ -1,1 +1,22 @@
-/target
+# Build and cache directories
+target/
+**/target/
+node_modules/
+**/node_modules/
+
+# Local configuration and environment
+.env
+.env.*
+*.log
+*.tmp
+*.db
+
+# AI & Context memories
+.GCC/
+**/.GCC/
+gcc/
+**/gcc/
+.antigravitycli/
+**/.antigravitycli/
+.gemini/
+**/.gemini/
