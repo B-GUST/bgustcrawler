@@ -1,12 +1,10 @@
 mod consumer;
 mod storage;
 pub mod search;
-pub mod worker;
-pub mod extractor;
 pub mod legal;
 
 use anyhow::Result;
-use crate::worker::{PlaywrightWorker, ScrapingEngine, ScrapeOptions};
+use bgustscraper::worker::{PlaywrightWorker, ScrapingEngine, ScrapeOptions};
 use crate::storage::StorageManager;
 use uuid::Uuid;
 
@@ -14,7 +12,12 @@ pub async fn run_crawler(url: &str, deep_scan: bool) -> Result<String> {
     let mut worker = PlaywrightWorker::new(true, ScrapingEngine::Playwright)?;
     let storage = StorageManager::new().await?;
 
-    let response = worker.scrape(url, Some(ScrapeOptions { deep_scan }))?;
+    let response = worker.scrape(url, Some(ScrapeOptions {
+        deep_scan,
+        semantic_embeddings: None,
+        text: None,
+        prompt: None,
+    }))?;
     
     if response.status == "success" {
         let markdown = response.markdown.unwrap_or_else(|| "No markdown available".to_string());
