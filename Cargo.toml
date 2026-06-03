@@ -21,6 +21,8 @@ aws-sdk-s3 = "1.133.0"
 aws-config = "1.8.17"
 tokio-util = "0.7.18"
 uuid = { version = "1.23.1", features = ["v4"] }
+bgustdown = { path = "../bgustdown" }
+bgustscraper = { path = "../bgustscraper" }
 
 [dependencies.burn]
 version = "0.14"
