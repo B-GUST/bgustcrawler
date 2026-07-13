@@ -20,6 +20,11 @@ gcc/
 **/.antigravitycli/
 .gemini/
 **/.gemini/
+.claude/
+**/.claude/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
 
 # Ignore models binaries
 models/

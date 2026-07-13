@@ -49,11 +49,19 @@ pub fn find_legal_links(html: &str, base_url: &str) -> Vec<String> {
 pub async fn analyze_legal_text(text: &str) -> Result<LegalStatus> {
     println!("🤖 Preparando NLP Core (Local) para análisis legal...");
 
-    // 1. Cargar modelo y tokenizer desde el núcleo local (sin descargas)
+    // 1. Cargar modelo y tokenizer desde el núcleo local
     let tokenizer_path = std::path::Path::new("models/SmolLM2/tokenizer.json");
 
-    let _tokenizer = Tokenizer::from_file(&tokenizer_path)
-        .map_err(|e| anyhow!("Error cargando tokenizer del NLP Core ({}): {}", tokenizer_path.display(), e))?;
+    let _tokenizer = if tokenizer_path.exists() {
+        Tokenizer::from_file(&tokenizer_path)
+            .map_err(|e| anyhow!("Error cargando tokenizer del NLP Core ({}): {}", tokenizer_path.display(), e))?
+    } else {
+        println!("⚠️  SmolLM2 tokenizer no encontrado en {:?}. Intentando descarga de Hugging Face...", tokenizer_path);
+        let api = Api::new()?;
+        let repo = api.model("HuggingFaceTB/SmolLM2-135M-Instruct".to_string());
+        let path = repo.get("tokenizer.json")?;
+        Tokenizer::from_file(path).map_err(|e| anyhow!("Error en descarga del tokenizer de SmolLM2: {}", e))?
+    };
 
     // 2. Simulación de Inferencia (Heurística reforzada mientras se completa la carga de pesos en Burn)
     
