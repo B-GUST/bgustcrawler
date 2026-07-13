@@ -1,6 +1,6 @@
 [package]
 name = "bgustcrawler"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 authors = ["B-GUST <augustbenitogroup@gmail.com>"]
 license-file = "LICENSE"
@@ -30,8 +30,8 @@ aws-sdk-s3 = "1.133.0"
 aws-config = "1.8.17"
 tokio-util = "0.7.18"
 uuid = { version = "1.23.1", features = ["v4"] }
-bgustdown = { path = "../bgustdown", version = "0.1.4" }
-bgustscraper = { path = "../bgustscraper", version = "0.1.0" }
+bgustdown = { path = "../bgustdown", version = "0.2.0" }
+bgustscraper = { path = "../bgustscraper", version = "0.2.0" }
 tokio-cron-scheduler = "0.15.1"
 sha2 = "0.11.0"
 
