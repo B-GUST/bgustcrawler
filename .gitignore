@@ -6,10 +6,15 @@ node_modules/
 
 # Local configuration and environment
 .env
-.env.*
 *.log
 *.tmp
 *.db
+
+# Secrets and credentials
+secrets/
+*.pem
+*.key
+credentials
 
 # AI & Context memories
 .GCC/
@@ -22,6 +27,8 @@ gcc/
 **/.gemini/
 .claude/
 **/.claude/
+.agents/
+**/.agents/
 AGENTS.md
 CLAUDE.md
 GEMINI.md
