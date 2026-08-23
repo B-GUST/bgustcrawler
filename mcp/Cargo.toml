@@ -7,7 +7,7 @@ authors = ["B-GUST <augustbenitogroup@gmail.com>"]
 license-file = "LICENSE"
 readme = "README.md"
 repository = "https://github.com/B-GUST/bgustcrawler"
-keywords = ["mcp", "model-context-protocol", "bgustcrawler", "crawler", "rust"]
+keywords = ["mcp", "bgustcrawler", "crawler", "rust", "cli"]
 categories = ["command-line-utilities", "web-programming"]
 
 [dependencies]
