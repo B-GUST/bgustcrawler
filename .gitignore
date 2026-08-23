@@ -20,6 +20,8 @@ gcc/
 **/gcc/
 .antigravitycli/
 **/.antigravitycli/
+.aiyoucli/
+**/.aiyoucli/
 .gemini/
 **/.gemini/
 .claude/
