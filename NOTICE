@@ -1,0 +1,21 @@
+bgustcrawler — THIRD-PARTY NOTICES
+================================================================
+
+This product includes third-party software and models. The following
+notices are provided in accordance with the respective licenses.
+
+1. SmolLM2-135M-Instruct tokenizer (NLP Core)
+----------------------------------------------------------------
+- Project:  Hugging Face / SmolLM2
+- URL:      https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct
+- License:  Apache License 2.0 — see LICENSES/SmolLM2.txt
+- File:     tokenizer.json
+- Note:     Distributed as an asset of the bgustcrawler GitHub Release
+            (tag v0.3.0). Redistribution must retain the Hugging Face
+            attribution and a copy of the Apache-2.0 license.
+
+2. Node.js worker dependencies (Playwright / stealth)
+----------------------------------------------------------------
+- playwright-extra, playwright-extra-plugin-stealth,
+  puppeteer-extra-plugin-stealth, cloudscraper, turndown — see
+  worker/package.json. License: MIT / Apache-2.0 per package.

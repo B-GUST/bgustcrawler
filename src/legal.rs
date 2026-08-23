@@ -1,13 +1,7 @@
 use anyhow::{Result, anyhow};
 use scraper::{Html, Selector};
 use url::Url;
-use hf_hub::api::sync::Api;
 use tokenizers::Tokenizer;
-
-// Estructuras de Burn para la inferencia (Simplificado para el esqueleto de integración)
-// En una implementación de producción, usaríamos burn-import para cargar el ONNX de Qwen-0.5B
-use burn::tensor::backend::Backend;
-use burn::tensor::Tensor;
 
 pub struct LegalStatus {
     pub allowed: bool,
@@ -50,17 +44,16 @@ pub async fn analyze_legal_text(text: &str) -> Result<LegalStatus> {
     println!("🤖 Preparando NLP Core (Local) para análisis legal...");
 
     // 1. Cargar modelo y tokenizer desde el núcleo local
-    let tokenizer_path = std::path::Path::new("models/SmolLM2/tokenizer.json");
+    let tokenizer_path = std::path::Path::new("models/nlp-core/tokenizer.json");
 
     let _tokenizer = if tokenizer_path.exists() {
         Tokenizer::from_file(&tokenizer_path)
             .map_err(|e| anyhow!("Error cargando tokenizer del NLP Core ({}): {}", tokenizer_path.display(), e))?
     } else {
-        println!("⚠️  SmolLM2 tokenizer no encontrado en {:?}. Intentando descarga de Hugging Face...", tokenizer_path);
-        let api = Api::new()?;
-        let repo = api.model("HuggingFaceTB/SmolLM2-135M-Instruct".to_string());
-        let path = repo.get("tokenizer.json")?;
-        Tokenizer::from_file(path).map_err(|e| anyhow!("Error en descarga del tokenizer de SmolLM2: {}", e))?
+        return Err(anyhow!(
+            "BGUST_MODELS_MISSING: tokenizer no encontrado en {:?}. Descárgalo una vez desde el release v0.3.0 de GitHub: bash scripts/download_models.sh",
+            tokenizer_path
+        ));
     };
 
     // 2. Simulación de Inferencia (Heurística reforzada mientras se completa la carga de pesos en Burn)

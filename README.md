@@ -91,6 +91,42 @@ cargo run --release --bin bgustcrawler-cli -- --daemon
 
 ---
 
+---
+
+## 🤖 MCP Server (Model Context Protocol)
+
+`bgustcrawler` se integra con agentes autónomos vía un **MCP server** independiente publicado en crates.io:
+
+```bash
+cargo install bgustcrawler-mcp
+```
+
+Expone las tools: `crawl_url`, `list_seed_jobs` y `health`. Configuración:
+
+```json
+{
+  "mcpServers": {
+    "bgustcrawler": { "command": "bgustcrawler-mcp" }
+  }
+}
+```
+
+Detalles en [mcp/README.md](./mcp/README.md).
+
+---
+
+## 📦 Distribución de Modelos
+
+El tokenizer del NLP Core (**SmolLM2**, `tokenizer.json`, Apache-2.0) **no** se empaqueta dentro del crate de cargo ni se descarga de Hugging Face en tiempo de ejecución. Se distribuye como **asset del release `v0.3.0` en GitHub** y se descarga bajo confirmación, con verificación SHA256:
+
+```bash
+bash scripts/download_models.sh        # descarga + verifica en models/nlp-core/
+```
+
+> Si el modelo no está presente, `analyze_legal` devuelve `BGUST_MODELS_MISSING`. Atribuciones en [NOTICE](./NOTICE) y [LICENSES/SmolLM2.txt](./LICENSES/SmolLM2.txt).
+
+---
+
 ## 🐳 Dockerización
 
 El proyecto está preparado para correr en Docker pre-cargando todas las librerías necesarias del navegador:
