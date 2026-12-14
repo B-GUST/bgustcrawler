@@ -1,5 +1,8 @@
-FROM rust:1.80-slim as builder
+FROM rust:1.88-slim AS builder
 WORKDIR /app
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends build-essential cmake pkg-config libssl-dev \
+    && rm -rf /var/lib/apt/lists/*
 COPY . .
 RUN cargo build --release
 

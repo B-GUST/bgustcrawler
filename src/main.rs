@@ -14,9 +14,10 @@ async fn main() -> Result<()> {
     });
 
     // 2. Initialize and start the Redpanda Background Task Consumer
-    let brokers = "localhost:9094";
+    let brokers = std::env::var("REDPANDA_ENDPOINT")
+        .unwrap_or_else(|_| "localhost:9094".to_string());
     let consumer_handle = tokio::spawn(async move {
-        if let Err(e) = start_background_consumer(brokers).await {
+        if let Err(e) = start_background_consumer(&brokers).await {
             eprintln!("⚠️ [CRAWLER] Consumer error: {:?}", e);
         }
     });

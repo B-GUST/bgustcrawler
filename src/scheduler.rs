@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 use surrealdb::engine::remote::http::Client;
 use surrealdb::Surreal;
 use crate::run_crawler;
+use crate::storage::surreal_config;
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct CrawlerJob {
@@ -24,12 +25,13 @@ pub struct SchedulerManager {
 
 impl SchedulerManager {
     pub async fn new() -> Result<Self> {
-        let db = Surreal::new::<surrealdb::engine::remote::http::Http>("localhost:8000").await?;
+        let (endpoint, user, password, namespace, database) = surreal_config()?;
+        let db = Surreal::new::<surrealdb::engine::remote::http::Http>(endpoint.as_str()).await?;
         db.signin(surrealdb::opt::auth::Root {
-            username: "root".into(),
-            password: "root".into(),
+            username: user,
+            password,
         }).await?;
-        db.use_ns("bgust").use_db("ecosystem").await?;
+        db.use_ns(namespace).use_db(database).await?;
 
         let scheduler = JobScheduler::new().await?;
 
@@ -39,7 +41,7 @@ impl SchedulerManager {
     pub async fn seed_default_job_if_needed(&self) -> Result<()> {
         let jobs_val: Vec<serde_json::Value> = self.db.select("crawler_jobs").await?;
         if jobs_val.is_empty() {
-            println!("⏰ [SCHEDULER] No jobs found in SurrealDB. Seeding default BCV task...");
+            eprintln!("⏰ [SCHEDULER] No jobs found in SurrealDB. Seeding default BCV task...");
             let default_job = CrawlerJob {
                 name: "tasas_bcv".to_string(),
                 cron: "0 0 9 * * Mon-Fri *".to_string(), // Runs at 09:00 on weekdays (6-field format)
@@ -50,12 +52,12 @@ impl SchedulerManager {
                 project_id: "project_default".to_string(),
                 domain: "finance".to_string(),
             };
-            
+
             // Insert job into SurrealDB using a serialized JSON value
             let _: Option<serde_json::Value> = self.db.create(("crawler_jobs", default_job.name.as_str()))
                 .content(serde_json::to_value(&default_job)?)
                 .await?;
-            println!("⏰ [SCHEDULER] Seeded job: tasas_bcv");
+            eprintln!("⏰ [SCHEDULER] Seeded job: tasas_bcv");
         }
         Ok(())
     }
@@ -66,7 +68,7 @@ impl SchedulerManager {
         // Query active jobs
         let mut query_res = self.db.query("SELECT * FROM crawler_jobs WHERE active = true").await?;
         let active_jobs_val: Vec<serde_json::Value> = query_res.take(0)?;
-        
+
         let mut active_jobs = Vec::new();
         for val in active_jobs_val {
             if let Ok(job) = serde_json::from_value::<CrawlerJob>(val) {
@@ -74,7 +76,7 @@ impl SchedulerManager {
             }
         }
 
-        println!("⏰ [SCHEDULER] Found {} active jobs in SurrealDB.", active_jobs.len());
+        eprintln!("⏰ [SCHEDULER] Found {} active jobs in SurrealDB.", active_jobs.len());
 
         for job in active_jobs {
             let name = job.name.clone();
@@ -85,7 +87,7 @@ impl SchedulerManager {
             let project_id = job.project_id.clone();
             let domain = job.domain.clone();
 
-            println!("⏰ [SCHEDULER] Scheduling job: {} with cron: {}", name, cron_expr);
+            eprintln!("⏰ [SCHEDULER] Scheduling job: {} with cron: {}", name, cron_expr);
 
             let name_err = name.clone();
             let job_runner = Job::new_async(cron_expr.as_str(), move |_uuid, _l| {
@@ -95,9 +97,9 @@ impl SchedulerManager {
                 let project_id = project_id.clone();
                 let domain = domain.clone();
                 Box::pin(async move {
-                    println!("⏰ [SCHEDULER] Running scheduled job '{}' for url '{}'...", name, url);
+                    eprintln!("⏰ [SCHEDULER] Running scheduled job '{}' for url '{}'...", name, url);
                     match run_crawler(&url, deep_scan, Some(&client_id), Some(&project_id), Some(&domain)).await {
-                        Ok(ptr) => println!("⏰ [SCHEDULER] Job '{}' completed successfully. Saved to: {}", name, ptr),
+                        Ok(ptr) => eprintln!("⏰ [SCHEDULER] Job '{}' completed successfully. Saved to: {}", name, ptr),
                         Err(e) => eprintln!("⚠️ [SCHEDULER] Job '{}' failed: {:?}", name, e),
                     }
                 })
@@ -114,8 +116,8 @@ impl SchedulerManager {
         }
 
         self.scheduler.start().await?;
-        println!("⏰ [SCHEDULER] Job Scheduler Daemon started successfully.");
-        
+        eprintln!("⏰ [SCHEDULER] Job Scheduler Daemon started successfully.");
+
         Ok(())
     }
 }

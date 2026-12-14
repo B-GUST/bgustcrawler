@@ -48,7 +48,7 @@ async function run() {
             const { action, url, options, proxy } = JSON.parse(line);
             
             if (action === 'scrape') {
-                const isDeepScan = options && options.deepScan;
+                const isDeepScan = Boolean(options && (options.deep_scan ?? options.deepScan));
                 const contextOptions = {
                     userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
                     viewport: isHeadless ? { width: 1920, height: 1080 } : null,

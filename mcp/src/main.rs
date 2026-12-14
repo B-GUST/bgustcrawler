@@ -195,11 +195,15 @@ fn list_seed_jobs() -> Value {
 fn health() -> Value {
     let node_worker = Path::new("worker/index.js").exists();
     let models_present = Path::new("models/nlp-core/tokenizer.json").exists();
+    let redpanda = std::env::var("REDPANDA_ENDPOINT")
+        .unwrap_or_else(|_| "localhost:9094".to_string());
+    let surrealdb = std::env::var("SURREALDB_ENDPOINT")
+        .unwrap_or_else(|_| "127.0.0.1:8001".to_string());
     text_result(json!({
         "service": SERVER_NAME,
         "version": SERVER_VERSION,
         "node_worker": node_worker,
         "models_present": models_present,
-        "ingestion_stack": { "redpanda": "localhost:9094", "surrealdb": "localhost:8000", "object_store": "MinIO/S3" }
+        "ingestion_stack": { "redpanda": redpanda, "surrealdb": surrealdb, "object_store": "MinIO/S3" }
     }))
 }
