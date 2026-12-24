@@ -2,7 +2,7 @@
 name = "bgustcrawler"
 version = "0.3.0"
 edition = "2021"
-authors = ["B-GUST <augustbenitogroup@gmail.com>"]
+authors = ["Benito August <services@bgustops.com>"]
 license-file = "LICENSE"
 description = "Distributed web crawler and scheduler integrated with Kafka, SurrealDB, and S3 storage"
 readme = "README.md"

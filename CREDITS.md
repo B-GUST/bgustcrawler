@@ -41,12 +41,12 @@ El subproceso encargado de la navegación interactiva y el bypass de Cloudflare 
 
 ---
 
-## 🧱 Componentes Internos del Ecosistema
+## 🧱 Componentes del Ecosistema B-GUST
 
-Este microservicio consume directamente librerías compartidas desarrolladas en el ecosistema **bgustecosystem** bajo la misma arquitectura local:
+Este microservicio se apoya en componentes compartidos del ecosistema **B-GUST**, publicados en GitHub bajo **Business Source License 1.1** (los mismos componentes están disponibles como rutas relativas en un checkout local del monorepo):
 
-*   **[bgustdown](file:///home/august/code/bgustecosystem/bgustdown) (Licencia BSL 1.1 / MIT histórica):** Motor de descarga asíncrona optimizado.
-*   **[bgustscraper](file:///home/august/code/bgustecosystem/bgustscraper) (Licencia BSL 1.1 / MIT histórica):** Motor de extracción y scrap semántico.
+*   **[bgustdown](https://github.com/B-GUST/bgustdown) (Licencia BSL 1.1 — checkout local: `../bgustdown`):** Conversor de documentos de oficina (**DOCX, ODT, XLSX, CSV, PDF**) a Markdown limpio. **No** es un motor de descarga: normaliza los documentos ya obtenidos por el crawler en Markdown limpio para su posterior persistencia y análisis. Forma parte del grafo de dependencias resuelto de este crate.
+*   **[bgustscraper](https://github.com/B-GUST/bgustscraper) (Licencia BSL 1.1 — checkout local: `../bgustscraper`):** Motor de extracción y *scrap* semántico. Aporta el worker de navegación con renderizado JS y evasión anti-bot, y su capa de deduplicación, al crawler y al servidor MCP.
 
 ---
 

@@ -139,4 +139,17 @@ docker build -t bgust/bgustcrawler:latest .
 
 ## 📜 Licencia y Créditos
 
-Este proyecto se distribuye bajo la licencia MIT. Consulta el archivo `CREDITS.md` en el repositorio para ver el listado completo de atribuciones, licencias y créditos correspondientes a las librerías de terceros (Burn, Playwright, Scraper, SurrealDB).
+Este proyecto se distribuye bajo la **Business Source License 1.1 (BSL-1.1)**, cuyo texto completo está en [`LICENSE`](./LICENSE), con los siguientes Parámetros:
+
+*   **Licensor:** Benito August (B-GUST Ecosystem, https://bgustops.com)
+*   **Change Date:** 2030-07-12 — a partir de esa fecha la obra pasa a la **Apache License, Version 2.0**
+*   **Use Limit:** el uso comercial está permitido solo si la organización usuaria tiene 5 empleados o menos y genera menos de USD 100.000 en ingresos brutos anuales, y no ofrece el Software como servicio gestionado o SaaS a terceros.
+
+El uso productivo que exceda ese Límite de Uso requiere una **licencia comercial**: consulta [`COMMERCIAL_LICENSE.md`](./COMMERCIAL_LICENSE.md) o escribe a <services@bgustops.com>.
+
+Atribuciones de terceros:
+
+*   [`NOTICE`](./NOTICE) — avisos legales: titular de los derechos, Apache-2.0 del tokenizer SmolLM2 (`LICENSES/SmolLM2.txt`) y crédito explícito a Redpanda/`rdkafka`, MinIO/S3, Polars/Parquet, el filtro de Bloom y los componentes `bgustdown` y `bgustscraper`.
+*   [`CREDITS.md`](./CREDITS.md) — listado completo de bibliotecas, herramientas y modelos utilizados (Burn, Playwright, Scraper, SurrealDB, Tokio, serde, AWS SDK, etc.).
+
+> Este repositorio es **público** y conserva su licencia BSL-1.1; no se ha migrado a AGPL-3.0 ni a Apache-2.0.

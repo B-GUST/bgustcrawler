@@ -1,8 +1,21 @@
-bgustcrawler — THIRD-PARTY NOTICES
+bgustcrawler — NOTICE
 ================================================================
+
+Copyright (c) 2026 Benito August (B-GUST Ecosystem, https://bgustops.com)
+Licensor:   Benito August (B-GUST Ecosystem, https://bgustops.com)
+Contact:    services@bgustops.com
+Project:    https://github.com/B-GUST/bgustcrawler
 
 This product includes third-party software and models. The following
 notices are provided in accordance with the respective licenses.
+
+bgustcrawler is licensed under the Business Source License 1.1 (see the
+LICENSE file). On 2030-07-12 the license of this work transitions to the
+Apache License, Version 2.0. Production use beyond the BSL-1.1 Use Limit
+requires a commercial license — see COMMERCIAL_LICENSE.md.
+
+The complete inventory of third-party Rust crates and npm packages used
+by this project is maintained in CREDITS.md.
 
 1. SmolLM2-135M-Instruct tokenizer (NLP Core)
 ----------------------------------------------------------------
@@ -19,3 +32,79 @@ notices are provided in accordance with the respective licenses.
 - playwright-extra, playwright-extra-plugin-stealth,
   puppeteer-extra-plugin-stealth, cloudscraper, turndown — see
   worker/package.json. License: MIT / Apache-2.0 per package.
+
+3. Apache Kafka / Redpanda — message transport
+----------------------------------------------------------------
+- Project:  rust-rdkafka (bindings) / librdkafka (C client) / Redpanda
+- URL:      https://github.com/fede1024/rust-rdkafka
+            https://github.com/confluentinc/librdkafka
+            https://redpanda.com/
+- License:  MIT (rust-rdkafka) / BSD-2-Clause (librdkafka) /
+            BSL-1.1 (Redpanda server — external service, not vendored)
+- Use:      Producer and consumer for the `crawl_tasks` /
+            `crawl_results` topics that drive the ingestion pipeline.
+            Only the client libraries are linked by this crate; no
+            Redpanda server code is redistributed here.
+
+4. MinIO / Amazon S3 — object storage
+----------------------------------------------------------------
+- Project:  aws-sdk-s3, aws-config
+- URL:      https://github.com/awslabs/aws-sdk-rust
+            https://min.io/
+- License:  Apache-2.0 (AWS SDK for Rust) / AGPL-3.0 (MinIO server —
+            external service, not vendored)
+- Use:      S3-compatible client used to persist crawled documents and
+            their SHA-256 lineage in the `bgust-data` bucket. The MinIO
+            server itself is a separately deployed service and no MinIO
+            server source code is included in this distribution.
+
+5. Polars / Apache Parquet — tabular data plane
+----------------------------------------------------------------
+- Project:  Polars (dataframe engine) / Apache Parquet (columnar format) /
+            Apache Arrow (Rust implementation of the Parquet ecosystem)
+- URL:      https://github.com/pola-rs/polars
+            https://parquet.apache.org/
+            https://github.com/apache/arrow-rs
+- License:  MIT (Polars) / Apache-2.0 (Parquet and Arrow)
+- Use:      Columnar tabular layer of the B-GUST ecosystem data plane.
+            Apache Arrow (`arrow`, `arrow-schema`) reaches this crate
+            through the `bgustdown` dependency recorded in `Cargo.lock`
+            (`bgustdown` 0.2.1) and backs its document-to-Markdown
+            conversion path. Polars and the Parquet format are shared
+            components of the ecosystem (used by the sibling B-GUST
+            services); they are credited here as part of the same data
+            plane and are not direct dependencies of this crate.
+
+6. Bloom filter — URL deduplication
+----------------------------------------------------------------
+- Project:  bgustscraper (B-GUST Ecosystem, deduplication layer)
+- License:  BSL-1.1 (same licensor as this work)
+- Use:      Probabilistic URL deduplication of already-crawled targets
+            referenced by the `crawl_url` MCP tool. The crawler itself
+            keeps a TTL-bounded in-memory cache (see src/lib.rs) so that
+            recurring jobs such as `tasas_bcv` can be crawled again after
+            the dedup window elapses.
+
+7. bgustdown — office document to Markdown converter
+----------------------------------------------------------------
+- Project:  https://github.com/B-GUST/bgustdown
+- License:  Business Source License 1.1
+- Use:      Conversion of office documents (DOCX, ODT, XLSX, CSV, PDF)
+            into clean Markdown as part of the ingestion pipeline.
+            This is a document converter, not a download engine.
+            Recorded as a dependency of this crate in `Cargo.lock`
+            (`bgustdown` 0.2.1).
+
+8. bgustscraper — semantic scraping engine
+----------------------------------------------------------------
+- Project:  https://github.com/B-GUST/bgustscraper
+- License:  Business Source License 1.1
+- Use:      Scraping engine, Playwright worker and deduplication layer
+            consumed as a library dependency by this crate and by the
+            `bgustcrawler-mcp` server.
+
+9. Background intellectual property
+----------------------------------------------------------------
+No third-party source code was copied into this project. All references
+above are to independently licensed works used as external dependencies
+or as external services.

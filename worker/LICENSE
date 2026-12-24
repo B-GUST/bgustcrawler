@@ -1,0 +1,44 @@
+Business Source License 1.1
+
+Parameters:
+
+Licensor:           Benito August (B-GUST Ecosystem, https://bgustops.com)
+Associate URL:      https://bgustops.com
+Contact Email:      services@bgustops.com
+Licensed Work:      The bgustcrawler library and all its subcomponents, starting from version 0.2.0.
+Additional Use Grant: None.
+Use Limit:          Commercial use is permitted only if the organization utilizing the Software (including all its affiliates) has 5 or fewer employees and generates less than $100,000 USD in annual gross revenue, and does not offer the Software as a managed or SaaS service to third parties.
+Change Date:        2030-07-12
+Change License:     Apache License, Version 2.0
+
+--------------------------------------------------------------------------------
+
+License Text
+
+1. Grant of License
+
+Subject to your compliance with the terms and conditions of this License, Licensor hereby grants you a non-exclusive, royalty-free, worldwide, non-transferable license to copy, modify, create derivative works of, and distribute the Software, and to run the Software for all Non-Production purposes.
+
+2. Production Use
+
+You may run the Software for Production purposes only if your use does not exceed the Use Limit. Any Production use that exceeds the Use Limit is a violation of this License.
+
+3. Patent Grant
+
+Subject to your compliance with the terms and conditions of this License, Licensor and its contributors hereby grant you a non-exclusive, royalty-free, worldwide, irrevocable patent license to make, have made, use, sell, offer for sale, import, and otherwise transfer the Software.
+
+4. Change License
+
+On the Change Date, or upon the occurrence of a Licensed Work-specific Change Event described in the Parameters, this License will transition to the Change License. On and after the Change Date, your use of the Software is governed by the Change License, and this License will no longer apply.
+
+5. Notices and Attribution
+
+You must include a copy of this License (including the Parameters and the License Text) in all copies or substantial portions of the Software.
+
+6. Termination
+
+This License will terminate automatically if you breach any of its terms or conditions.
+
+7. Warranty and Disclaimer of Liability
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
